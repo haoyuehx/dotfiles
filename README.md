@@ -13,45 +13,32 @@
 
 先安装 Git、kitty、JetBrainsMono Nerd Font、Zsh 和符合 LazyVim 要求的 Neovim。kitty 的光标动效需要支持自定义着色器的版本。Zsh 的完整外观需要 Oh My Zsh 和 Powerlevel10k，后者放在 Oh My Zsh 自定义主题目录的 `powerlevel10k/`。Neovim 首次启动会联网安装插件。CMake 工作流需要本机有 CMake；Linux 上使用系统剪贴板还需要对应显示协议的剪贴板工具。
 
-克隆后进入仓库目录。在新设备上可以按需执行以下命令。它们创建软链接，已有文件或目录会跳过。要采用仓库版本，先将对应旧配置移走备份，再执行一次。
+在新电脑上使用有权访问此私有仓库的 GitHub 账号克隆，然后运行交互式安装脚本。
 
 ```sh
-config_dir="${XDG_CONFIG_HOME:-$HOME/.config}"
-zsh_dir="${ZDOTDIR:-$HOME}"
-mkdir -p "$config_dir" "$zsh_dir"
-link_config() {
-  if [ -e "$2" ] || [ -L "$2" ]; then
-    printf '已跳过已有配置 %s\n' "$2"
-  else
-    ln -s "$PWD/$1" "$2"
-  fi
-}
-link_config kitty "$config_dir/kitty"
-link_config nvim "$config_dir/nvim"
-link_config zsh/.zshrc "$zsh_dir/.zshrc"
-link_config zsh/.p10k.zsh "$HOME/.p10k.zsh"
+git clone https://github.com/haoyuehx/dotfiles.git
+cd dotfiles
+./install.sh
 ```
+
+脚本自动识别 macOS 或 Linux。输入例如 `3,4,5` 可安装 Zsh、Typora 和 VS Code，输入 `a` 全选，直接回车退出。脚本链接配置文件，应用程序、字体和编辑器插件需另行安装。软链接依赖此仓库的位置，请保留克隆目录。
+
+已有的目标文件、目录或软链接会先移入 `${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/backup-日期时间-随机后缀/`。每次备份单独存放，`paths.tsv` 两列分别是原路径和备份路径。要还原某项，先移除脚本创建的对应软链接，再将备份移回第一列的路径。重复安装会跳过已经指向当前仓库配置的项目。kitty 和 Neovim 按整个目录安装，Typora 只替换本仓库提供的三个主题项目。
 
 机器专属的 Conda 初始化、代理和私有环境变量放在 `${ZDOTDIR:-$HOME}/.zshrc.local`。安装了 lsd 时启用对应别名；只有 fdfind 的设备会自动使用 fd 别名。
 
 ## 在 macOS 上使用 Typora、VS Code、clangd 和 Git 配置
 
-克隆仓库后进入仓库根目录，先运行上文定义 `link_config` 的函数，再按需运行下面的命令。遇到已有配置时，函数会跳过并打印路径。VS Code 已有个性化设置时，可以打开命令面板，选择 `Preferences: Open User Settings (JSON)`，从仓库的 `vscode/settings.json` 合并想使用的键。
+在安装菜单中选择 `4,5,6,7`。脚本使用以下 macOS 目标位置：
 
-```sh
-themes="$HOME/Library/Application Support/abnerworks.Typora/themes"
-code_user="$HOME/Library/Application Support/Code/User"
-clangd_dir="$HOME/Library/Preferences/clangd"
-git_dir="${XDG_CONFIG_HOME:-$HOME/.config}/git"
-mkdir -p "$themes" "$code_user" "$clangd_dir" "$git_dir"
+| 配置 | 安装位置 |
+|---|---|
+| Typora | `~/Library/Application Support/abnerworks.Typora/themes/` |
+| VS Code | `~/Library/Application Support/Code/User/settings.json` |
+| clangd | `~/Library/Preferences/clangd/config.yaml` |
+| Git ignore | `${XDG_CONFIG_HOME:-$HOME/.config}/git/ignore` |
 
-link_config typora/themes/academic-homework.css "$themes/academic-homework.css"
-link_config typora/themes/academic.css "$themes/academic.css"
-link_config typora/themes/academic "$themes/academic"
-link_config vscode/settings.json "$code_user/settings.json"
-link_config clangd/config.yaml "$clangd_dir/config.yaml"
-link_config git/ignore "$git_dir/ignore"
-```
+已有 VS Code 设置会整体备份；如需保留个别设置，可从备份中合并。
 
 - **Typora**：重启后从「主题」菜单选择 **Academic Homework**。如果主题未出现，在「设置 → 外观 → 打开主题文件夹」中确认实际目录。仓库附带 STIX Two、Latin Modern Mono 字体及许可证，导出用的字体样式也从本地加载。要匹配中文作业的字形，可在 macOS「字体册」安装霞鹜文楷屏幕阅读版（LXGW WenKai Screen）。[Typora 主题说明](https://support.typora.io/About-Themes/)
 - **VS Code**：这里使用稳定版默认配置文件。安装 One Dark Pro、Material Icon Theme 可还原配色和图标；安装 VSCodeVim 可启用空格 Leader 和 `jj` 退出插入模式。编辑器字体首选 JetBrainsMono Nerd Font。语言格式化器按实际需要安装，例如 JSONC 使用 Prettier，C++ 使用 clangd。Remote SSH 主机、工具绝对路径和机器专属参数由各设备单独配置。[VS Code 用户设置](https://code.visualstudio.com/docs/configure/settings)
