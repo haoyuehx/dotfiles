@@ -1,0 +1,179 @@
+/*
+ * Academic Homework
+ * A4 中文课程作业主题，基于 Typora Academic。
+ */
+@import "academic.css";
+
+:root {
+    --mermaid-theme: neutral;
+    --mermaid-font-family: "LXGW WenKai Screen", "Noto Sans CJK SC", sans-serif;
+    --mermaid-flowchart-curve: linear;
+    --homework-blue: #294d73;
+    --homework-blue-light: #edf3f8;
+    --homework-border: #aebdca;
+    --homework-row: #f7f9fb;
+}
+
+html {
+    font-size: 11pt;
+}
+
+body,
+#write {
+    font-family: "LXGW WenKai Screen", "LXGW WenKai GB Screen",
+                 "Noto Serif CJK SC", "Source Han Serif SC", serif;
+    color: #20252a;
+    line-height: 1.55;
+}
+
+#write {
+    max-width: 860px;
+    padding: 32px 54px 80px;
+}
+
+p {
+    margin-top: 0.55em;
+    margin-bottom: 0.75em;
+    text-align: justify;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "LXGW WenKai Screen", "LXGW WenKai GB Screen",
+                 "Noto Sans CJK SC", sans-serif;
+    color: var(--homework-blue);
+    page-break-after: avoid;
+    break-after: avoid-page;
+}
+
+h1 {
+    margin-top: 0.5em;
+    padding-bottom: 0.45em;
+    border-bottom: 2px solid var(--homework-blue);
+    text-align: center;
+    font-size: 1.85em;
+}
+
+h2 {
+    margin-top: 1.65em;
+    margin-bottom: 0.65em;
+    padding: 0.22em 0 0.22em 0.65em;
+    border-left: 4px solid var(--homework-blue);
+    border-bottom: none;
+    font-size: 1.3em;
+}
+
+strong {
+    color: #173d61;
+}
+
+table {
+    width: 100%;
+    margin: 1.15em auto 1.35em;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--homework-border);
+    border-radius: 5px;
+    overflow: hidden;
+    font-size: 0.88em;
+    line-height: 1.45;
+    page-break-inside: avoid;
+    break-inside: avoid-page;
+}
+
+thead {
+    display: table-header-group;
+}
+
+table th {
+    padding: 0.62em 0.8em;
+    border-right: 1px solid #c3cfda;
+    border-bottom: 1px solid #9eafbd;
+    background: var(--homework-blue-light);
+    color: #173d61;
+    font-weight: 600;
+    text-align: center;
+}
+
+table td {
+    padding: 0.58em 0.8em;
+    border-right: 1px solid #d5dde4;
+    border-bottom: 1px solid #d5dde4;
+    vertical-align: top;
+}
+
+table tbody tr:nth-child(even) {
+    background: var(--homework-row);
+}
+
+table tbody tr:hover {
+    background: #eef5fa;
+}
+
+table th:last-child,
+table td:last-child {
+    border-right: none;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+blockquote {
+    border-left: 4px solid #8aa5bd;
+    background: #f5f8fa;
+    color: #3a4650;
+}
+
+.md-diagram-panel,
+.md-diagram-panel-preview,
+pre,
+figure,
+img,
+svg {
+    page-break-inside: avoid;
+    break-inside: avoid-page;
+}
+
+.md-diagram-panel-preview {
+    padding: 0.6em 0;
+    text-align: center;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #aebdca;
+    margin: 1.8em 0;
+}
+
+@page {
+    size: A4;
+    margin: 1.8cm 2cm;
+}
+
+@media print {
+    html,
+    body {
+        font-size: 10.5pt;
+        background: #fff;
+    }
+
+    #write {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1, h2, h3,
+    table, thead, tr,
+    .md-diagram-panel,
+    .md-diagram-panel-preview,
+    pre, figure, img, svg {
+        page-break-inside: avoid;
+        break-inside: avoid-page;
+    }
+
+    table tbody tr:hover {
+        background: inherit;
+    }
+}
